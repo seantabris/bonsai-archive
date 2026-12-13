@@ -6,7 +6,7 @@
   :where(.hna) a { color:inherit; text-decoration:none; }
   .hna img { display:block; max-width:100%; }
 
-  .hna-tb { display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr 1fr; border:1.5px solid var(--line); border-width:1.5px 0; }
+  .hna-tb { display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; border:1.5px solid var(--line); border-width:1.5px 0; }
   .hna-tb > div { padding:10px 16px; border-right:1px solid var(--line); min-width:0; }
   .hna-tb > div:last-child { border-right:0; }
   .hna-k { font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); }
@@ -80,8 +80,7 @@
   .hna-f > div { border:1.5px solid var(--line); padding:8px 10px; min-height:38px; }
   .hna-two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   @media (max-width:800px) {
-    .hna-tb { grid-template-columns:1fr 1fr; } .hna-tb > div:first-child { grid-column:1/-1; border-right:0; border-bottom:1px solid var(--line); }
-    .hna-tb > div:nth-child(2n+1) { border-right:0; }
+    .hna-tb { grid-template-columns:1fr 1fr 1fr; } .hna-tb > div:first-child { grid-column:1/-1; border-right:0; border-bottom:1px solid var(--line); }
     .hna-main { padding:8px 14px 60px; }
     .hna-grid, .hna-grid.sm { grid-template-columns:1fr 1fr; gap:10px; }
     .hna-tl { grid-template-columns:1fr 1fr; gap:24px 10px; }

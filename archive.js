@@ -54,7 +54,6 @@
         <div><div class="hna-k">Specimens</div><div class="hna-v m">${pad(D.trees.length, 3)}</div></div>
         <div><div class="hna-k">Records</div><div class="hna-v m">${pad(D.photos.length, 4)}</div></div>
         <div><div class="hna-k">Period</div><div class="hna-v m">${years.length ? years[0] + '–' + years[years.length - 1] : '—'}</div></div>
-        <div><div class="hna-k">Unit</div><div class="hna-v">HN-CORE</div></div>
       </div>
       <div class="hna-main">${r.v === 'tree' ? treeView(r.code) : r.v === 'records' ? recordsView() : indexView()}</div>`;
     root.querySelectorAll('[data-f]').forEach((b) => b.onclick = () => { const s = F[b.dataset.f], v = b.dataset.v; s.has(v) ? s.delete(v) : s.add(v); render(); });
