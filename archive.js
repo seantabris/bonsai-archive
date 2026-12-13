@@ -18,6 +18,12 @@
     return 'T+' + (m >= 12 ? Math.floor(m / 12) + 'y ' : '') + (m % 12) + 'm';
   };
 
+  const span = (from, to) => {
+    const a = new Date(from + 'T00:00'), b = new Date(to + 'T00:00');
+    let m = (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth(); if (b.getDate() < a.getDate()) m--;
+    if (m < 1) return Math.max(1, Math.round((b - a) / 864e5)) + ' DAYS';
+    return [m >= 12 ? Math.floor(m / 12) + ' YR' : '', m % 12 ? (m % 12) + ' MO' : ''].filter(Boolean).join(' ');
+  };
   let D = null, T = {}, byTree = {};
   const F = { species:new Set(), style:new Set(), tree:new Set(), year:new Set(), work:new Set() };
   let viewer = null; // { list, i }
@@ -58,7 +64,7 @@
       <div class="hna-main">${r.v === 'tree' ? treeView(r.code) : r.v === 'records' ? recordsView() : indexView()}</div>`;
     root.querySelectorAll('[data-f]').forEach((b) => b.onclick = () => { const s = F[b.dataset.f], v = b.dataset.v; s.has(v) ? s.delete(v) : s.add(v); render(); });
     root.querySelectorAll('[data-clear]').forEach((b) => b.onclick = () => { Object.values(F).forEach((s) => s.clear()); render(); });
-    root.querySelectorAll('[data-open]').forEach((b) => b.onclick = () => { viewer = { list:currentList, i:currentList.findIndex((p) => p.id === b.dataset.open) }; drawViewer(); });
+    root.querySelectorAll('[data-open]').forEach((b) => b.onclick = () => { const i = currentList.findIndex((p) => p.id === b.dataset.open); viewer = i >= 0 ? { list:currentList, i } : { list:[D.photos.find((p) => p.id === b.dataset.open)], i:0 }; drawViewer(); });
   }
 
   let currentList = [];
@@ -91,6 +97,12 @@
     const list = all.filter((p) => !F.work.size || p.work.some((w) => F.work.has(w)));
     currentList = list.slice().reverse();
     const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '';
+    // First and latest record side by side; photos marked as detail shots are skipped.
+    const whole = all.filter((p) => !p.detail), pool = whole.length >= 2 ? whole : all;
+    const first = pool[0], latest = pool[pool.length - 1];
+    const fig = (label, p) => `<figure><figcaption><b>${label} · ${fmt(p.date).toUpperCase()}</b><span>${esc((p.location || '').toUpperCase()) || '&nbsp;'}</span></figcaption><button class="ph" data-open="${p.id}"><img src="${img(p, 'web')}" alt=""></button></figure>`;
+    const compare = pool.length >= 2 && first.date !== latest.date
+      ? `<div class="hna-compare">${fig('FIRST RECORD', first)}<div class="mid"><span>ELAPSED</span><b>${span(first.date, latest.date)}</b><span>→</span></div>${fig('LATEST RECORD', latest)}</div>` : '';
     let html = '', year = '';
     for (const p of list.slice().reverse()) {
       const y = p.date.slice(0, 4);
@@ -107,7 +119,7 @@
           ${row('Code', esc(t.code))}${row('Common', esc(t.common))}${row('Species', t.species ? '<i>' + esc(t.species) + '</i>' : '')}${row('Style', esc(t.style))}
           ${row('Acquired', esc(t.acquired))}${row('Records', pad(all.length, 3))}${row('Observed', fmt(all[0].date) + ' →<br>' + fmt(all[all.length - 1].date))}
           </dl>${t.notes ? `<div class="notes">${esc(t.notes)}</div>` : ''}</div>
-        <div>${chips('work', 'Filter by work', D.workTypes.filter((w) => all.some((p) => p.work.includes(w))))}
+        <div>${compare}${chips('work', 'Filter by work', D.workTypes.filter((w) => all.some((p) => p.work.includes(w))))}
           ${F.work.size ? countBar(list.length, 'RECORD', ['work']) : '<div style="height:18px"></div>'}
           ${html || '<div class="hna-empty">No records match.</div>'}</div>
       </div>`;
