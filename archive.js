@@ -56,7 +56,7 @@
     const years = uniq(D.photos.map((p) => p.date.slice(0, 4)));
     root.innerHTML = `
       <div class="hna-tb">
-        <div><div class="hna-k">Archive</div><div class="hna-v">Humanature / Bonsai Progression</div></div>
+        <div><div class="hna-k">Archive</div><div class="hna-v">Bonsai Progression</div></div>
         <div><div class="hna-k">Specimens</div><div class="hna-v m">${pad(D.trees.length, 3)}</div></div>
         <div><div class="hna-k">Records</div><div class="hna-v m">${pad(D.photos.length, 4)}</div></div>
         <div><div class="hna-k">Period</div><div class="hna-v m">${years.length ? years[0] + '–' + years[years.length - 1] : '—'}</div></div>
