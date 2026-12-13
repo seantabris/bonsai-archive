@@ -102,7 +102,7 @@
         ${p.work.length || p.notes ? `<div class="ft">${p.work.map((w) => `<span class="hna-tag">${esc(w)}</span>`).join('')}${p.notes ? `<p>${esc(p.notes)}</p>` : ''}</div>` : ''}</button>`;
     }
     if (html) html = `<div class="hna-tl">${html}</div>`;
-    return `<a class="hna-back" href="#/">← All specimens</a>
+    return `<a class="hna-back" href="#/">← All trees</a>
       <div class="hna-sheet">
         <div class="hna-spec"><h1>${esc(t.name || t.code)}</h1><dl>
           ${row('Code', esc(t.code))}${row('Common', esc(t.common))}${row('Species', t.species ? '<i>' + esc(t.species) + '</i>' : '')}${row('Style', esc(t.style))}
