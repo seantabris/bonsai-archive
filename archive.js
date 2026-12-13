@@ -65,8 +65,7 @@
   let currentList = [];
   function indexView() {
     const trees = D.trees.filter(treeOK);
-    return chips('species', 'Species', uniq(D.trees.map(speciesOf))) + chips('style', 'Style', uniq(D.trees.map((t) => t.style))) +
-      countBar(trees.length, 'SPECIMEN', ['species', 'style']) +
+    return countBar(trees.length, 'SPECIMEN', []) +
       (trees.length ? `<div class="hna-grid">${trees.map((t) => {
         const ps = byTree[t.id], last = ps[ps.length - 1];
         return `<a class="hna-card" href="#/specimen/${encodeURIComponent(t.code)}"><div class="im"><img loading="lazy" src="${img(last, 'thumbs')}" alt="${esc(t.code)}"></div>
@@ -107,7 +106,7 @@
       <div class="hna-sheet">
         <div class="hna-spec"><h1>${esc(t.name || t.code)}</h1><dl>
           ${row('Code', esc(t.code))}${row('Common', esc(t.common))}${row('Species', t.species ? '<i>' + esc(t.species) + '</i>' : '')}${row('Style', esc(t.style))}
-          ${row('Acquired', esc(t.acquired))}${row('Origin', esc(t.origin))}${row('Records', pad(all.length, 3))}${row('Observed', fmt(all[0].date) + ' →<br>' + fmt(all[all.length - 1].date))}
+          ${row('Acquired', esc(t.acquired))}${row('Records', pad(all.length, 3))}${row('Observed', fmt(all[0].date) + ' →<br>' + fmt(all[all.length - 1].date))}
           </dl>${t.notes ? `<div class="notes">${esc(t.notes)}</div>` : ''}</div>
         <div>${chips('work', 'Filter by work', D.workTypes.filter((w) => all.some((p) => p.work.includes(w))))}
           ${F.work.size ? countBar(list.length, 'RECORD', ['work']) : '<div style="height:18px"></div>'}

@@ -90,3 +90,4 @@
     .hna-sheet { grid-template-columns:1fr; } .hna-spec { position:static; }
     .hna-box { grid-template-columns:1fr; } .hna-box .pic { border-right:0; border-bottom:1px solid var(--line); } .hna-veil { padding:10px; }
   }
+.hna-main > .hna-count:first-child { border-top:0; margin-top:8px; }
