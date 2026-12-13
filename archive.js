@@ -109,8 +109,8 @@
       const mark = y !== year ? `<span class="hna-year">${y} · ${pad(list.filter((x) => x.date.startsWith(y)).length, 2)} REC</span>` : '';
       year = y;
       html += `<button class="hna-rec" data-open="${p.id}">${mark}<div class="hd"><span>${fmt(p.date).toUpperCase()}</span><span class="loc">${esc((p.location || '').toUpperCase()) || '&nbsp;'}</span></div>
-        <div class="im"><img loading="lazy" src="${img(p, 'thumbs')}" alt=""></div>
-        ${p.work.length || p.notes ? `<div class="ft">${p.work.map((w) => `<span class="hna-tag">${esc(w)}</span>`).join('')}${p.notes ? `<p>${esc(p.notes)}</p>` : ''}</div>` : ''}</button>`;
+        <div class="im"><img loading="lazy" src="${img(p, 'thumbs')}" alt="">${p.work.length ? `<div class="tags">${p.work.map((w) => `<span class="hna-tag">${esc(w)}</span>`).join('')}</div>` : ''}</div>
+        ${p.notes ? `<div class="ft"><p>${esc(p.notes)}</p></div>` : ''}</button>`;
     }
     if (html) html = `<div class="hna-tl">${html}</div>`;
     return `<a class="hna-back" href="#/">← All trees</a>
