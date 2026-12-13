@@ -94,7 +94,7 @@
     const t = D.trees.find((x) => x.code === code);
     if (!t) return '<div class="hna-empty">Specimen not found.</div>';
     const all = byTree[t.id];
-    const list = all.filter((p) => !F.work.size || p.work.some((w) => F.work.has(w)));
+    const list = all; // the work filter is switched off for now
     currentList = list.slice().reverse();
     const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '';
     // First and latest record side by side; photos marked as detail shots are skipped.
@@ -119,8 +119,7 @@
           ${row('Code', esc(t.code))}${row('Common', esc(t.common))}${row('Species', t.species ? '<i>' + esc(t.species) + '</i>' : '')}${row('Style', esc(t.style))}
           ${row('Acquired', esc(t.acquired))}${row('Records', pad(all.length, 3))}${row('Observed', fmt(all[0].date) + ' →<br>' + fmt(all[all.length - 1].date))}
           </dl>${t.notes ? `<div class="notes">${esc(t.notes)}</div>` : ''}</div>
-        <div>${compare}${chips('work', 'Filter by work', D.workTypes.filter((w) => all.some((p) => p.work.includes(w))))}
-          ${F.work.size ? countBar(list.length, 'RECORD', ['work']) : '<div style="height:18px"></div>'}
+        <div>${compare}
           ${html || '<div class="hna-empty">No records match.</div>'}</div>
       </div>`;
   }
