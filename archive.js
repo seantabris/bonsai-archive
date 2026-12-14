@@ -73,7 +73,8 @@
     return countBar(trees.length, 'SPECIMEN', []) +
       (trees.length ? `<div class="hna-grid">${trees.map((t) => {
         const ps = byTree[t.id], last = ps[ps.length - 1];
-        return `<a class="hna-card" href="#/specimen/${encodeURIComponent(t.code)}"><div class="im"><img loading="lazy" src="${img(last, 'thumbs')}" alt="${esc(t.code)}"></div>
+        const cov = ps.find((p) => p.id === t.cover) || ps.filter((p) => !p.detail).pop() || last;
+        return `<a class="hna-card" href="#/specimen/${encodeURIComponent(t.code)}"><div class="im"><img loading="lazy" src="${img(cov, 'thumbs')}" alt="${esc(t.code)}"></div>
           <div class="cap"><div><div class="code">${esc(t.name || t.code)}</div><div class="sub">${t.species ? '<i>' + esc(t.species) + '</i>' : esc(t.common)}</div></div>
           <div>${pad(ps.length, 3)} REC<br>${ps[0].date.slice(0, 4)}–${last.date.slice(0, 4)}</div></div></a>`;
       }).join('')}</div>` : '<div class="hna-empty">No specimens match these filters.</div>');
